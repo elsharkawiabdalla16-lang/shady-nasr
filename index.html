@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستر شادي نصر | Mester Shady Nasr - شيكسبير الإنجليزية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/png" href="8a5c7b63-63df-40ca-b342-9eb30d051056.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+
+    <style>
+        .custom-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .custom-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            width: min(100%, 450px);
+            max-height: 85vh;
+            overflow-y: auto;
+            background: rgba(20, 30, 48, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 28px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(30px) brightness(1.1);
+            -webkit-backdrop-filter: blur(30px) brightness(1.1);
+            animation: iosModalApper 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes iosModalApper {
+            from {
+                transform: scale(0.92) translateY(10px);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-content h3 {
+            margin: 0 0 24px;
+            color: #ffffff;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+        }
+
+        .modal-body-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .grade-block {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            padding: 16px;
+            text-align: right;
+        }
+
+        .grade-title {
+            color: #60a5fa;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .terms-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .term-btn {
+            display: inline-block;
+            text-align: center;
+            padding: 12px 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .term-btn:hover {
+            background: rgba(59, 130, 246, 0.85);
+            border-color: rgba(147, 197, 253, 0.6);
+            box-shadow: 0 6px 15px rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            background: rgb(255, 255, 255);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid #ffffff;
+            flex-shrink: 0;
+        }
+
+        .logo-circle img {
+            width: 85%;
+            height: auto;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">انتقل إلى المحتوى الرئيسي</a>
+
+    <header class="site-header scrolled" id="siteHeader">
+        <div class="nav-shell container">
+            <a class="brand" href="#home" aria-label="شيكسبير الإنجليزية - الرئيسية">
+                <span class="logo-circle">
+                    <img src="8a5c7b63-63df-40ca-b342-9eb30d051056.png" alt="AE Logo">
+                </span>
+                <span class="brand-ar">مستر شادي نصر</span>
+            </a>
+
+            <nav aria-label="التنقل الرئيسي">
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">الرئيسية</a></li>
+                    <li><a href="#metrics">الأرقام والإحصائيات</a></li>
+                    <li><a href="#stages">المراحل الدراسية</a></li>
+                    <li><a href="#schedules">الجدول</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a class="nav-cta" href="#stages">ابدأ التعلم الآن </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="hero" id="home">
+            <div class="container hero-shell">
+                <div class="hero-copy">
+                    <p class="eyebrow">منصة شيكسبير الإنجليزية التعليمية</p>
+                    <h1>
+                        طريقك للدرجة النهائية في اللغة الإنجليزية مع
+                        <span>مستر شادي نصر</span>
+                    </h1>
+                    <p class="hero-lead">
+                        شرح مبسط وذكي للمناهج التعليمية، إتقان الـ Grammar وحفظ الـ Vocabulary بأسهل الطرق الممكنة.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#stages">اختر مرحلتك الدراسية<svg class="button-arrow"
+                                viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M15.5 10H4.5m0 0 4.25-4.25M4.5 10l4.25 4.25" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                        </a>
+                        <a class="button button-secondary" href="#metrics">شاهد إحصائيات الطلاب</a>
+
+                        <a class="button button-secondary" href="#schedules"> جدول المواعيد </a>
+                    </div>
+
+                    <ul class="hero-meta">
+                        <li>شرح متكامل لجميع المناهج</li>
+                        <li>مراجعات ليلة الامتحان</li>
+                        <li>بنك أسئلة وتدريبات مكثفة</li>
+                    </ul>
+                </div>
+
+                <div class="engineering-visual">
+                    <div class="visual-glow"></div>
+                    <div class="capability-orbit">
+                        <div class="orbit-glow"></div>
+                        <div class="orbit-ring ring-one"></div>
+                        <div class="orbit-ring ring-two"></div>
+                        <div class="orbit-ring ring-three"></div>
+
+                        <div class="orbit-core">
+                            <div class="core-scan"></div>
+                            <img src="8a5c7b63-63df-40ca-b342-9eb30d051056.png" alt="Mester Shady Nasr Logo" class="core-logo">
+                        </div>
+
+                        <div class="orbit-node orbit-education">
+                            <div class="orbit-node-icon pink">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <small>GRAMMAR</small>
+                                <strong>شرح القواعد</strong>
+                            </div>
+                        </div>
+
+                        <div class="orbit-node orbit-web">
+                            <div class="orbit-node-icon purple">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <small>VOCABULARY</small>
+                                <strong>الحصيلة اللغوية</strong>
+                            </div>
+                        </div>
+
+                        <div class="orbit-node orbit-ai">
+                            <div class="orbit-node-icon mint">
+                                <svg viewBox="0 0 24 24">
+                                    <polyline points="9 11 12 14 22 4"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <small>EXAMS</small>
+                                <strong>اختبارات تفاعلية</strong>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="metrics" id="metrics">
+            <div class="container">
+                <div class="metrics-intro">
+                    <div>
+                        <p class="eyebrow">نتائج متفوقة كل عام</p>
+                        <h2>أرقام تجسّد نجاح طلابنا واعتزازنا بهم</h2>
+                    </div>
+                    <p>نحرص دائماً على تقديم المادة العلمية بأسلوب سلس يناسب كافة المستويات ويحقق أقصى استفادة للطالب.
+                    </p>
+                </div>
+
+                <div class="metrics-grid">
+                    <article class="metric">
+                        <div class="metric-value"><span class="counter" data-target="1250">0</span><span
+                                class="plus">+</span></div>
+                        <h3>طالب وطالبة</h3>
+                        <p>على مستوى الجمهورية</p>
+                    </article>
+
+                    <article class="metric">
+                        <div class="metric-value"><span class="counter" data-target="98">0</span><span
+                                class="plus">%</span></div>
+                        <h3>نسبة التفوق</h3>
+                        <p>في الامتحانات النهائية</p>
+                    </article>
+
+                    <article class="metric">
+                        <div class="metric-value"><span class="counter" data-target="450">0</span><span
+                                class="plus">+</span></div>
+                        <h3>امتحان وتدريب</h3>
+                        <p>لجميع الصفوف الدراسية</p>
+                    </article>
+
+                    <article class="metric">
+                        <div class="metric-value"><span class="counter" data-target="10">0</span><span
+                                class="plus">+</span></div>
+                        <h3>سنوات خبرة</h3>
+                        <p>في تدريس المنهج واللغة</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="capabilities" id="stages">
+            <div class="container">
+                <div class="section-head centered">
+                    <p class="eyebrow">المراحل الدراسية</p>
+                    <h2>اختر مرحلتك وابدأ المذاكرة فوراً</h2>
+                </div>
+
+                <div class="services-showcase">
+                    <article class="education-card">
+                        <div class="education-watermark">PREP</div>
+                        <div class="education-card-head">
+
+                            <span class="education-label"> الإعدادية </span>
+                        </div>
+                        <div class="education-card-body">
+                            <div class="education-copy">
+                                <span class="service-sequence">STAGE 01</span>
+                                <h3>المرحلة الإعدادية</h3>
+                                <p>تأسيس شامل للجرامر والكلمات، مع تدريبات مستمرة على المحادثات وقطع الفهم.</p>
+                                <ul class="education-features">
+                                    <li>تأسيس الجرامر من الصفر</li>
+                                    <li>تدريبات واختبارات شهرية</li>
+                                    <li>شرح تبسيطي للمنهج</li>
+                                </ul>
+                                <a href="javascript:void(0)" onclick="openModal('prep-modal')"
+                                    class="button button-primary" style="margin-top: 25px;"> السنة الدراسية </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="education-card">
+                        <div class="education-watermark">SEC</div>
+                        <div class="education-card-head">
+
+                            <span class="education-label"
+                                style="border-color: rgba(89, 111, 191, 0.35); color: #89a0ff; background: rgba(65, 105, 255, 0.07);">ثانوية
+                                عامة</span>
+                        </div>
+                        <div class="education-card-body">
+                            <div class="education-copy">
+                                <span class="service-sequence" style="color: #89a0ff;">STAGE 02</span>
+                                <h3>المرحلة الثانوية</h3>
+                                <p>تركيز كامل على أفكار الامتحانات، الجرامر المتقدم، والمراجعات المكثفة للوصول للدرجة
+                                    النهائية.</p>
+                                <ul class="education-features">
+                                    <li>حل أفكار امتحانات السنوات السابقة</li>
+                                    <li>مراجعات مكثفة للدرجة النهائية</li>
+                                    <li>تدريب على كتابة المقال والتعبير</li>
+                                </ul>
+                                <a href="javascript:void(0)" onclick="openModal('sec-modal')"
+                                    class="button button-primary" style="margin-top: 25px;"> السنة الدراسية </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section class="schedule-section" id="schedules">
+            <div class="container">
+                <div class="schedule-banner">
+                    <div class="schedule-info">
+                        <p class="eyebrow">مواعيد الحصص والسناتر</p>
+                        <h2>حمل جدول المواعيد الكامل أو استعرض <br>المواعيد المتاحة</h2>
+                        <p>تعرف على أوقات وأماكن التواجد في جميع السناتر لكل المراحل الدراسية.</p>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="gadwal.html" class="button button-primary">جدول المواعيد</a>
+                        <a href="contact.html" class="button button-secondary">حجز واستفسار</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer" id="contact">
+            <div class="container footer-shell">
+                <div class="footer-brand">
+                    <h3>مستر شادي نصر</h3>
+                    <p>شيكسبير الإنجليزية - طريقك للدرجة النهائية</p>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://wa.me/201097221867" target="_blank" class="social-btn whatsapp">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z" />
+                        </svg>
+                        واتساب
+                    </a>
+
+                    <a href="https://web.facebook.com/Mr.ShadyNasr/" target="_blank" class="social-btn facebook"
+                        aria-label="Facebook">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                        </svg>
+                        <span>فيسبوك</span>
+                    </a>
+
+                    <a href="https://www.instagram.com/shady_nasr/" target="_blank" class="social-btn instagram"
+                        aria-label="Instagram">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                        </svg>
+                        <span>انستجرام</span>
+                    </a>
+
+                    <a href="https://www.youtube.com/@Mr.ShadyNasr" target="_blank" class="social-btn youtube">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                        </svg>
+                        يوتيوب
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 جميع الحقوق محفوظة لمستر شادي نصر - شيكسبير الإنجليزية</p>
+            </div>
+        </footer>
+    </main>
+
+    <div id="prep-modal" class="custom-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('prep-modal')">&times;</button>
+            <h3>المرحلة الإعدادية</h3>
+            <div class="modal-body-wrapper">
+
+                <div class="grade-block">
+                    <span class="grade-title">الصف الأول الإعدادي</span>
+                    <div class="terms-grid">
+                        <a href="primamedia.html" class="term-btn">الترم الأول</a>
+                        <a href="primamedia - copia.html" class="term-btn">الترم الثاني</a>
+                    </div>
+                </div>
+
+                <div class="grade-block">
+                    <span class="grade-title">الصف الثاني الإعدادي</span>
+                    <div class="terms-grid">
+                        <a href="secondamedia.html" class="term-btn">الترم الأول</a>
+                        <a href="secondmedia - copia.html" class="term-btn">الترم الثاني</a>
+                    </div>
+                </div>
+
+                <div class="grade-block">
+                    <span class="grade-title">الصف الثالث الإعدادي</span>
+                    <div class="terms-grid">
+                        <a href="terzamedia.html" class="term-btn">الترم الأول</a>
+                        <a href="terzamedia - copia.html" class="term-btn">الترم الثاني</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="sec-modal" class="custom-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('sec-modal')">&times;</button>
+            <h3>المرحلة الثانوية</h3>
+            <div class="modal-body-wrapper">
+
+                <div class="grade-block">
+                    <span class="grade-title">الصف الأول الثانوي</span>
+                    <div class="terms-grid">
+                        <a href="primamedia.html" class="term-btn">الترم الأول</a>
+                        <a href="primamedia - copia.html" class="term-btn">الترم الثاني</a>
+                    </div>
+                </div>
+
+                <div class="grade-block">
+                    <span class="grade-title">الصف الثاني الثانوي</span>
+                    <div class="terms-grid">
+                        <a href="secondamedia.html" class="term-btn">الترم الأول</a>
+                        <a href="secondamedia - copia.html" class="term-btn">الترم الثاني</a>
+                    </div>
+                </div>
+
+                <div class="grade-block">
+                    <span class="grade-title">الصف الثالث الثانوي</span>
+                    <div class="terms-grid">
+                        <a href="terzamedia.html" class="term-btn">الترم الأول</a>
+                        <a href="terzamedia - copia.html" class="term-btn">الترم الثاني</a>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200;
+
+            const startCounter = (counter) => {
+                const target = +counter.getAttribute('data-target');
+                const updateCount = () => {
+                    const count = +counter.innerText;
+                    const inc = Math.max(1, Math.floor(target / speed));
+
+                    if (count < target) {
+                        counter.innerText = Math.min(count + inc, target);
+                        setTimeout(updateCount, 15);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        startCounter(counter);
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(counter => observer.observe(counter));
+        });
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function (event) {
+            if (event.target.classList.contains('custom-modal')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+
+</body>
+
+</html>
